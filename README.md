@@ -45,6 +45,17 @@ npm run dev          # http://localhost:5173
 **Demo login:** `demo@spycoders.dev` / `Demo@123` · **Coupons:** `SAVE10`, `SPY20`, `FREESHIP` ·
 **Sample order:** `SC-100245`
 
+## Deployment (Vercel, free Hobby plan)
+
+1. Sign in at [vercel.com](https://vercel.com) with GitHub and choose **Add New → Project**.
+2. Import this repository and click **Deploy**. [vercel.json](./vercel.json) already has the build
+   settings, and no environment variables are needed.
+
+Every push to `main` then updates the live site, and other branches get their own preview URL.
+
+The `rewrites` rule in `vercel.json` matters for any single-page app: `/cart` is a React Router route,
+not a file, so the server must answer with `index.html` when someone opens or refreshes that URL.
+
 ## ⚠️ Demo only
 
 Authentication and checkout are **simulated** for teaching. Accounts and orders are stored in the
