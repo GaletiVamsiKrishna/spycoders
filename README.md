@@ -1,16 +1,81 @@
-# React + Vite
+# SpyCoders — Discover. Shop. Enjoy.
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A complete, responsive e-commerce single-page application built with React to **teach all 21 topics
+of a React curriculum through one real project** — from JSX and props to Redux Toolkit, TanStack
+Query and performance optimisation.
 
-Currently, two official plugins are available:
+➡️ **Start here: [REACT_CONCEPT_MAP.md](./REACT_CONCEPT_MAP.md)** — maps every curriculum topic and
+subtopic to the exact file, component and function that implements it, with code excerpts and
+"try it in the browser" steps.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- Home page with promotional carousel, service highlights, Shop by Category and Best Sellers
+- Shop with debounced search, category / price / rating / stock filters and sorting
+- Deals, New Arrivals and Best Sellers views; category pages; product details with gallery
+- Cart (quantities, coupons, free-shipping progress) and wishlist — persisted in the browser
+- 3-step checkout with validation, order confirmation, order history and order tracking
+- Register / login (demo), protected routes, profile with theme and currency preferences
+- Loading skeletons, empty states, error states with retry, error boundary, toasts, confirm dialogs
+- Responsive (mobile drawer, collapsible filters), keyboard accessible, light/dark theme
+- Dev-only **Teaching Panel** to simulate API failures, render crashes and show re-render counts
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech stack
 
-## Expanding the ESLint configuration
+React 19 · Vite · React Router 7 · Tailwind CSS 4 · lucide-react · Redux Toolkit + React Redux ·
+TanStack Query 5 · Axios · React Hook Form · Zod · Yup
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Getting started
+
+Requires Node.js 20+.
+
+```bash
+npm install
+npm run dev          # http://localhost:5173
+```
+
+| Script | What it does |
+|---|---|
+| `npm run dev` | Start the dev server (first copies `src/data` → `public/api` via `scripts/sync-api.mjs`) |
+| `npm run build` | Production build into `dist/` |
+| `npm run preview` | Serve the production build |
+| `npm run lint` | ESLint with React Hooks rules |
+| `npm run check:docs` | Verify `REACT_CONCEPT_MAP.md` against the code |
+
+**Demo login:** `demo@spycoders.dev` / `Demo@123` · **Coupons:** `SAVE10`, `SPY20`, `FREESHIP` ·
+**Sample order:** `SC-100245`
+
+## ⚠️ Demo only
+
+Authentication and checkout are **simulated** for teaching. Accounts and orders are stored in the
+browser's `localStorage`, no payment is processed, and none of this is production security or payment
+infrastructure. Do not enter real passwords or card numbers.
+
+Product data is served from a local mock API (`public/api`, generated from `src/data`). Product photos
+come from the public [DummyJSON](https://dummyjson.com) CDN, and a few POST requests (orders,
+registration, contact) go to DummyJSON's test endpoints. Everything keeps working offline thanks to
+local fallbacks.
+
+## Project structure
+
+```
+src/
+  app/          App shell, router, Redux store, QueryClient, providers
+  components/   Reusable UI (common, layout, product, cart, orders, forms)
+  features/     Business logic per area (products, cart, wishlist, auth, checkout, orders, teaching)
+  context/      Preferences (theme, currency) and Toast contexts
+  hooks/        Custom hooks (useDebounce, useDocumentTitle, useClickOutside, useRenderCount, …)
+  services/     Axios client and API services
+  pages/        One folder per route
+  data/         Product catalogue
+  utils/        Pure helpers
+```
+
+## Spec-Driven Development
+
+This project follows the [GitHub Spec Kit](https://github.com/github/spec-kit) workflow:
+
+- [.specify/memory/constitution.md](.specify/memory/constitution.md) — project principles
+- [specs/001-spycoders-store/spec.md](specs/001-spycoders-store/spec.md) — user stories and requirements
+- [specs/001-spycoders-store/plan.md](specs/001-spycoders-store/plan.md) — technical plan
+- [specs/001-spycoders-store/tasks.md](specs/001-spycoders-store/tasks.md) — task breakdown
